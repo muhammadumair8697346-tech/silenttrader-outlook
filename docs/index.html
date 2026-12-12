@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060A10">
+<title>SilentTrader Outlook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Saira+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#060A10; --panel:#0B121C; --raise:#101A27; --line:#1B2838;
+  --text:#D6E3F0; --mute:#7F93A8;
+  --strong:#33D8E6; --weak:#FF5D7C; --gold:#F4B63D; --neutral:#4A5E73;
+  --head:"Saira Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ink)}
+body{background:var(--ink);color:var(--text);font:400 15px/1.5 var(--body);
+  padding:0 16px max(28px,env(safe-area-inset-bottom));max-width:620px;margin:0 auto;
+  -webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--head);font-weight:600;letter-spacing:.01em}
+h2{font-size:1.2rem;margin:0 0 4px}
+.num{font-family:var(--head);font-variant-numeric:tabular-nums}
+.mute{color:var(--mute)}
+.small{font-size:.8rem}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 14px;gap:12px}
+header b{font:700 1.15rem var(--head);letter-spacing:.04em}
+header span{font-size:.78rem;color:var(--mute);text-align:right}
+.banner{border:1px solid var(--gold);color:var(--gold);padding:8px 12px;border-radius:4px;font-size:.85rem;margin-bottom:12px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:14px}
+section>p.mute{margin-bottom:12px}
+
+/* gold hero */
+.gold{border-color:#3a2f14;background:linear-gradient(180deg,#14100a 0,var(--panel) 70%)}
+.gold-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.price{font:600 2.3rem/1 var(--head);color:var(--gold)}
+.verdict{font:600 1.05rem var(--head);text-align:right}
+.inputs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:16px 0 4px}
+.chip{background:var(--raise);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:68px}
+.chip .k{font-size:.75rem;color:var(--mute)}
+.chip .v{font:600 1.1rem var(--head)}
+.up{color:var(--strong)} .down{color:var(--weak)} .flat{color:var(--mute)}
+.gauge{margin-top:18px}
+.track{position:relative;height:10px;background:linear-gradient(90deg,var(--weak) 0 10%,var(--raise) 10% 90%,var(--strong) 90%);border-radius:5px;margin:10px 0 6px}
+.pin{position:absolute;top:-5px;width:4px;height:20px;background:var(--text);border-radius:2px;transform:translateX(-2px);box-shadow:0 0 0 3px var(--panel)}
+.scale{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mute)}
+
+/* strength spine */
+.spine{display:grid;gap:7px;margin-top:10px}
+.row{display:grid;grid-template-columns:44px 1fr 38px;align-items:center;gap:10px}
+.row .c{font:600 1rem var(--head)}
+.lane{position:relative;height:22px}
+.lane::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--neutral)}
+.bar{position:absolute;top:3px;height:16px;border-radius:2px}
+.bar.d{opacity:.45;top:3px;height:7px}
+.bar.w{top:12px;height:7px}
+.bar.pos{background:var(--strong)} .bar.neg{background:var(--weak)}
+.row .t{text-align:right;font:600 1rem var(--head)}
+.legend{display:flex;gap:14px;font-size:.75rem;color:var(--mute);margin-top:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:6px;margin-right:6px;vertical-align:middle;border-radius:1px;background:var(--mute)}
+.best{margin-top:14px;padding:12px;background:var(--raise);border-radius:4px;border-left:3px solid var(--strong)}
+.best b{font:700 1.3rem var(--head)}
+
+/* seasonality */
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:center;height:116px;margin-top:8px}
+.m{display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%;position:relative}
+.m .b{width:100%;border-radius:2px;min-height:2px}
+.m .l{position:absolute;bottom:-18px;font-size:.68rem;color:var(--mute)}
+.m.now .l{color:var(--gold);font-weight:600}
+.m.now::after{content:"";position:absolute;inset:0 -2px;border:1px solid var(--gold);border-radius:3px;opacity:.7}
+.m .half{flex:1;display:flex;width:100%;align-items:flex-end}
+.m .half.lo{align-items:flex-start}
+.mid{height:1px;background:var(--neutral);width:100%}
+.seas-note{margin-top:26px}
+
+/* backtest */
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{padding:8px 4px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:var(--mute);font-size:.75rem}
+.warn{margin-top:10px;font-size:.8rem;color:var(--mute)}
+footer{font-size:.75rem;color:var(--mute);padding:6px 0 0;line-height:1.55}
+.err{color:var(--weak);padding:20px 0}
+button.tab{all:unset;cursor:pointer;color:var(--mute);padding:4px 0;margin-right:14px;font:600 .9rem var(--head);border-bottom:2px solid transparent}
+button.tab[aria-pressed=true]{color:var(--text);border-color:var(--gold)}
+button.tab:focus-visible,a:focus-visible{outline:2px solid var(--strong);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){
+  .pin{animation:land .9s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes land{from{left:50%!important;opacity:0}}
+}
+</style>
+</head>
+<body>
+<header><b>SilentTrader outlook</b><span id="stamp">loading</span></header>
+<div id="app"><p class="mute">Loading the latest numbers.</p></div>
+
+<script>
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const $=s=>document.querySelector(s);
+const dirTxt=v=>v>0?"Up":v<0?"Down":"Flat";
+const dirCls=v=>v>0?"up":v<0?"down":"flat";
+const sgn=v=>v>0?"+"+v:""+v;
+
+fetch("data.json?"+Date.now()).then(r=>{if(!r.ok)throw new Error("data.json not found");return r.json()})
+ .then(render).catch(e=>{$("#app").innerHTML=`<p class="err">Could not load data.json (${e.message}). Run the Update outlook workflow in GitHub Actions once, then reload.</p>`;$("#stamp").textContent="no data"});
+
+function render(d){
+  $("#stamp").textContent="Updated "+d.updated+" · prices to "+d.price_date;
+  const g=d.gold, c=g.cot, s=d.strength, now=new Date().getMonth();
+  const sm=g.seasonal.months[now];
+
+  // three gold inputs, each leaning up, down or flat
+  const cotI=c.mm_index_3y;
+  const cotLean=cotI==null?0:cotI>=60?1:cotI<=40?-1:0;
+  const trLean=(g.trend_d1+g.trend_w1)>0?1:(g.trend_d1+g.trend_w1)<0?-1:0;
+  const seLean=sm.edge>=10?1:sm.edge<=-10?-1:0;
+  const lean=cotLean+trLean+seLean;
+  const verdict=lean>=2?"Inputs lean up":lean<=-2?"Inputs lean down":"Inputs are mixed";
+  const vcls=lean>=2?"up":lean<=-2?"down":"flat";
+  const aligned=g.trend_d1===g.trend_w1&&g.trend_d1!==0;
+
+  let h="";
+  if(d.demo)h+=`<div class="banner">Demo data. These numbers are synthetic and only test the layout.</div>`;
+
+  h+=`<section class="gold"><div class="gold-head">
+    <div><div class="small mute">Gold futures close</div><div class="price num">${g.price.toLocaleString()}</div></div>
+    <div class="verdict ${vcls}">${verdict}</div></div>
+    <div class="inputs">
+      <div class="chip"><div class="k">Fund positioning</div><div class="v ${dirCls(cotLean)}">${cotI==null?"n/a":Math.round(cotI)+" of 100"}</div></div>
+      <div class="chip"><div class="k">Trend D1 / W1</div><div class="v ${aligned?dirCls(g.trend_d1):"flat"}">${dirTxt(g.trend_d1)} / ${dirTxt(g.trend_w1)}</div></div>
+      <div class="chip"><div class="k">${MON[now]} seasonal</div><div class="v ${dirCls(seLean)}">${sm.up}% up</div></div>
+    </div>
+    <div class="small mute">${sm.years} years of ${MON[now]} history; all months average ${g.seasonal.baseline_up}% up. USD strength now ${sgn(g.usd_total)}.</div>
+    <div class="gauge">
+      <div class="small"><b>Gold fund positioning</b> <span class="mute">(managed money, 3 years)</span></div>
+      <div class="track" aria-hidden="true"><div class="pin" style="left:${cotI==null?50:cotI}%"></div></div>
+      <div class="scale"><span>Crowded short, 10</span><span>Crowded long, 90</span></div>
+      <div class="small mute" style="margin-top:8px">CFTC report dated ${c.report_date}. Net position ${c.mm_net.toLocaleString()} contracts. 1 year index ${c.mm_index_1y==null?"n/a":Math.round(c.mm_index_1y)}, producers and merchants ${c.pm_index_3y==null?"n/a":Math.round(c.pm_index_3y)}. The report is published on Friday for the Tuesday before.</div>
+    </div></section>`;
+
+  // strength spine
+  const M=s.max;
+  const bars=r=>{
+    const mk=(v,cls)=>{const w=Math.abs(v)/(M/2)*50; // each TF is -7..7
+      return `<div class="bar ${cls} ${v>=0?"pos":"neg"}" style="${v>=0?"left:50%":"right:50%"};width:${Math.min(w,50)}%"></div>`};
+    return mk(r.d1,"d")+mk(r.w1,"w")};
+  h+=`<section><h2>Currency strength</h2><p class="mute small">Each currency is scored against the other seven by swing trend. Top bar is daily, bottom bar is weekly, number is the sum.</p>
+    <div class="spine">${s.rows.map(r=>`<div class="row"><span class="c">${r.ccy}</span><div class="lane" role="img" aria-label="${r.ccy} daily ${r.d1}, weekly ${r.w1}">${bars(r)}</div><span class="t ${dirCls(r.total)}">${sgn(r.total)}</span></div>`).join("")}</div>
+    <div class="legend"><span><i style="opacity:.5"></i>Daily</span><span><i></i>Weekly</span><span>Range is -14 to +14</span></div>
+    ${s.best.pair?`<div class="best"><div class="small mute">Widest gap right now</div><b>${s.best.side==="buy"?"Buy":"Sell"} ${s.best.pair}</b>
+      <div class="small mute">${s.best.strong} is strongest, ${s.best.weak} is weakest, gap ${s.best.gap} of 28. This ranks currencies, it does not time an entry.</div></div>`:""}
+  </section>`;
+
+  // seasonality
+  const mx=Math.max(...g.seasonal.months.map(m=>Math.abs(m.edge)),1);
+  h+=`<section><h2>Gold by calendar month</h2><p class="mute small">Bars show how far each month's up-rate sits above or below the all-month average of ${g.seasonal.baseline_up}%. History ${g.seasonal.first.slice(0,4)} to ${g.seasonal.last.slice(0,4)}.</p>
+    <div class="months">${g.seasonal.months.map((m,i)=>{const hgt=Math.abs(m.edge)/mx*46;const up=m.edge>=0;
+      return `<div class="m ${i===now?"now":""}" title="${MON[i]}: ${m.up}% up over ${m.years} years">
+        <div class="half">${up?`<div class="b" style="height:${hgt}px;background:var(--strong)"></div>`:""}</div><div class="mid"></div>
+        <div class="half lo">${!up?`<div class="b" style="height:${hgt}px;background:var(--weak)"></div>`:""}</div><span class="l">${MON[i][0]}</span></div>`}).join("")}</div>
+    <p class="small mute seas-note">${g.seasonal.months.filter(m=>m.years<10).length?"Some months have fewer than 10 years of data.":"Every month has 10 or more years of data."} Twelve months were checked, so one standing out can happen by chance.</p></section>`;
+
+  // backtest
+  const rows=d.backtest||[];
+  h+=`<section><h2>Does the ranking work?</h2><p class="mute small">Each day the strongest currency is traded against the weakest, using only information known at that close. Hit rate is the share of trades that ended in profit.</p>
+    <div style="margin-bottom:6px"><button class="tab" data-h="5" aria-pressed="true">Hold 5 days</button><button class="tab" data-h="10" aria-pressed="false">Hold 10 days</button></div>
+    <table id="bt"></table>
+    <p class="warn">Spreads, swaps and slippage are not included. Compare the earlier and later columns: a real edge should survive in both. A z above 2 is worth a closer look, but trades overlap, so treat it as a hint.</p></section>`;
+
+  h+=`<footer>Analysis tool for personal use. Not investment advice. Past statistics do not guarantee future results.</footer>`;
+  $("#app").innerHTML=h;
+
+  const draw=hh=>{
+    const rules=[...new Set(rows.map(r=>r.rule))];
+    let t=`<tr><th>Rule</th><th>Part</th><th>Trades</th><th>Hit</th><th>Avg</th><th>z</th></tr>`;
+    rules.forEach(rule=>rows.filter(r=>r.rule===rule&&r.days===hh).forEach((r,i)=>{
+      t+=`<tr><td>${i===0?rule:""}</td><td>${r.part.startsWith("Earlier")?"Earlier":"Later"}</td><td class="num">${r.n}</td>
+      <td class="num ${r.hit==null?"flat":r.hit>=52?"up":r.hit<=48?"down":"flat"}">${r.hit==null?"n/a":r.hit+"%"}</td>
+      <td class="num">${r.avg==null?"n/a":sgn(r.avg)+"%"}</td><td class="num">${r.z==null?"n/a":r.z}</td></tr>`}));
+    $("#bt").innerHTML=t};
+  draw(5);
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-pressed",x===b));draw(+b.dataset.h)});
+}
+</script>
+</body>
+</html>
