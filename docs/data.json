@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-12 08:49 UTC",
+ "updated": "2026-12-14 23:38 UTC",
  "demo": false,
  "skipped_pairs": [],
- "price_date": "2026-12-12",
+ "price_date": "2026-12-14",
  "strength": {
   "max": 14,
   "rows": [
    {
     "ccy": "USD",
-    "d1": 5,
+    "d1": 6,
     "w1": 4,
-    "total": 9
+    "total": 10
    },
    {
     "ccy": "JPY",
-    "d1": 3,
+    "d1": 1,
     "w1": 6,
-    "total": 9
+    "total": 7
    },
    {
     "ccy": "CAD",
@@ -32,9 +32,9 @@
    },
    {
     "ccy": "GBP",
-    "d1": -1,
+    "d1": 0,
     "w1": 0,
-    "total": -1
+    "total": 0
    },
    {
     "ccy": "AUD",
@@ -60,13 +60,13 @@
    "side": "buy",
    "strong": "USD",
    "weak": "CHF",
-   "gap": 16
+   "gap": 17
   },
   "change_5d": {
-   "USD": -1,
+   "USD": 0,
    "EUR": 2,
-   "GBP": 2,
-   "JPY": -1,
+   "GBP": 3,
+   "JPY": -3,
    "AUD": -4,
    "CAD": 3,
    "NZD": 1,
@@ -74,10 +74,10 @@
   }
  },
  "gold": {
-  "price": 3743.7,
-  "trend_d1": 0,
+  "price": 3680.3,
+  "trend_d1": -1,
   "trend_w1": -1,
-  "usd_total": 9,
+  "usd_total": 10,
   "cot": {
    "report_date": "2026-12-08",
    "mm_net": 98851,
@@ -253,7 +253,7 @@
      "up": 58.3,
      "edge": 2.9,
      "median": 1.21,
-     "excess": 0.27
+     "excess": 0.28
     },
     {
      "month": 5,
@@ -261,7 +261,7 @@
      "up": 45.8,
      "edge": -9.6,
      "median": -0.85,
-     "excess": -0.9
+     "excess": -0.89
     },
     {
      "month": 6,
@@ -269,7 +269,7 @@
      "up": 41.7,
      "edge": -13.7,
      "median": -1.63,
-     "excess": -1.8
+     "excess": -1.79
     },
     {
      "month": 7,
@@ -293,7 +293,7 @@
      "up": 45.8,
      "edge": -9.6,
      "median": -1.08,
-     "excess": -0.81
+     "excess": -0.8
     },
     {
      "month": 10,
@@ -301,7 +301,7 @@
      "up": 54.2,
      "edge": -1.2,
      "median": 1.22,
-     "excess": -0.69
+     "excess": -0.68
     },
     {
      "month": 11,
@@ -309,15 +309,15 @@
      "up": 58.3,
      "edge": 2.9,
      "median": 0.57,
-     "excess": 0.28
+     "excess": 0.29
     },
     {
      "month": 12,
      "years": 24,
      "up": 62.5,
      "edge": 7.1,
-     "median": 2.08,
-     "excess": 0.22
+     "median": 1.84,
+     "excess": 0.15
     }
    ]
   }
