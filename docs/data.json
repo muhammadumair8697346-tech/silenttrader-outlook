@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-16 22:52 UTC",
+ "updated": "2026-12-17 22:48 UTC",
  "demo": false,
  "skipped_pairs": [],
- "price_date": "2026-12-16",
+ "price_date": "2026-12-17",
  "strength": {
   "max": 14,
   "rows": [
@@ -64,17 +64,17 @@
   },
   "change_5d": {
    "USD": 1,
-   "EUR": -1,
-   "GBP": 2,
+   "EUR": -2,
+   "GBP": 1,
    "JPY": -1,
    "AUD": -1,
-   "CAD": 1,
-   "NZD": 0,
+   "CAD": 0,
+   "NZD": 3,
    "CHF": -1
   }
  },
  "gold": {
-  "price": 3676.5,
+  "price": 3714.2,
   "trend_d1": -1,
   "trend_w1": -1,
   "usd_total": 10,
@@ -253,7 +253,7 @@
      "up": 58.3,
      "edge": 2.9,
      "median": 1.21,
-     "excess": 0.28
+     "excess": 0.27
     },
     {
      "month": 5,
@@ -261,7 +261,7 @@
      "up": 45.8,
      "edge": -9.6,
      "median": -0.85,
-     "excess": -0.89
+     "excess": -0.9
     },
     {
      "month": 6,
@@ -293,7 +293,7 @@
      "up": 45.8,
      "edge": -9.6,
      "median": -1.08,
-     "excess": -0.8
+     "excess": -0.81
     },
     {
      "month": 10,
@@ -309,7 +309,7 @@
      "up": 58.3,
      "edge": 2.9,
      "median": 0.57,
-     "excess": 0.29
+     "excess": 0.28
     },
     {
      "month": 12,
@@ -317,7 +317,7 @@
      "up": 62.5,
      "edge": 7.1,
      "median": 1.84,
-     "excess": 0.15
+     "excess": 0.19
     }
    ]
   }
@@ -336,10 +336,10 @@
    "rule": "Every day",
    "days": 5,
    "part": "Later 40%",
-   "n": 2397,
-   "hit": 47.9,
+   "n": 2398,
+   "hit": 47.8,
    "avg": -0.096,
-   "z": -0.94
+   "z": -0.95
   },
   {
    "rule": "Every day",
@@ -354,7 +354,7 @@
    "rule": "Every day",
    "days": 10,
    "part": "Later 40%",
-   "n": 2397,
+   "n": 2398,
    "hit": 46.3,
    "avg": -0.218,
    "z": -1.14
@@ -372,10 +372,10 @@
    "rule": "Gap 10 or more",
    "days": 5,
    "part": "Later 40%",
-   "n": 2023,
+   "n": 2024,
    "hit": 47.0,
    "avg": -0.125,
-   "z": -1.2
+   "z": -1.21
   },
   {
    "rule": "Gap 10 or more",
@@ -390,10 +390,10 @@
    "rule": "Gap 10 or more",
    "days": 10,
    "part": "Later 40%",
-   "n": 2023,
-   "hit": 45.3,
+   "n": 2024,
+   "hit": 45.4,
    "avg": -0.267,
-   "z": -1.33
+   "z": -1.32
   },
   {
    "rule": "Gap 16 or more",
@@ -428,7 +428,7 @@
    "part": "Later 40%",
    "n": 640,
    "hit": 48.0,
-   "avg": -0.294,
+   "avg": -0.295,
    "z": -0.33
   }
  ]
