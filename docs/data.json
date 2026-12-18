@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18 21:47 UTC",
+ "updated": "2026-12-18 22:50 UTC",
  "demo": false,
  "skipped_pairs": [],
  "price_date": "2026-12-18",
@@ -74,7 +74,7 @@
   }
  },
  "gold": {
-  "price": 3672.0,
+  "price": 3675.1,
   "trend_d1": -1,
   "trend_w1": -1,
   "usd_total": 10,
@@ -245,7 +245,7 @@
      "up": 45.8,
      "edge": -9.6,
      "median": -0.44,
-     "excess": -0.64
+     "excess": -0.65
     },
     {
      "month": 4,
@@ -317,7 +317,7 @@
      "up": 62.5,
      "edge": 7.1,
      "median": 1.84,
-     "excess": 0.14
+     "excess": 0.15
     }
    ]
   }
