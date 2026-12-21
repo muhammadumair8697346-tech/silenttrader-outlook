@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-18 22:52 UTC",
+ "updated": "2026-12-21 22:54 UTC",
  "demo": false,
  "skipped_pairs": [],
- "price_date": "2026-12-18",
+ "price_date": "2026-12-21",
  "strength": {
   "max": 14,
   "rows": [
@@ -38,15 +38,15 @@
    },
    {
     "ccy": "CHF",
-    "d1": -2,
+    "d1": -3,
     "w1": -1,
-    "total": -3
+    "total": -4
    },
    {
     "ccy": "AUD",
-    "d1": -5,
+    "d1": -4,
     "w1": -2,
-    "total": -7
+    "total": -6
    },
    {
     "ccy": "NZD",
@@ -63,18 +63,18 @@
    "gap": 17
   },
   "change_5d": {
-   "USD": 1,
-   "EUR": -3,
-   "GBP": -1,
-   "JPY": -2,
-   "AUD": 0,
+   "USD": 0,
+   "EUR": -2,
+   "GBP": -2,
+   "JPY": 0,
+   "AUD": 1,
    "CAD": 1,
-   "NZD": 1,
-   "CHF": 3
+   "NZD": 0,
+   "CHF": 2
   }
  },
  "gold": {
-  "price": 3675.1,
+  "price": 3634.6,
   "trend_d1": -1,
   "trend_w1": -1,
   "usd_total": 10,
@@ -219,7 +219,7 @@
    ]
   },
   "seasonal": {
-   "baseline_up": 55.4,
+   "baseline_up": 55.1,
    "first": "2003-02-28",
    "last": "2026-12-31",
    "months": [
@@ -227,31 +227,31 @@
      "month": 1,
      "years": 23,
      "up": 65.2,
-     "edge": 9.8,
+     "edge": 10.2,
      "median": 3.24,
-     "excess": 2.2
+     "excess": 2.21
     },
     {
      "month": 2,
      "years": 24,
      "up": 54.2,
-     "edge": -1.2,
+     "edge": -0.9,
      "median": 0.79,
-     "excess": 0.17
+     "excess": 0.18
     },
     {
      "month": 3,
      "years": 24,
      "up": 45.8,
-     "edge": -9.6,
+     "edge": -9.2,
      "median": -0.44,
-     "excess": -0.65
+     "excess": -0.64
     },
     {
      "month": 4,
      "years": 24,
      "up": 58.3,
-     "edge": 2.9,
+     "edge": 3.3,
      "median": 1.21,
      "excess": 0.28
     },
@@ -259,7 +259,7 @@
      "month": 5,
      "years": 24,
      "up": 45.8,
-     "edge": -9.6,
+     "edge": -9.2,
      "median": -0.85,
      "excess": -0.89
     },
@@ -267,31 +267,31 @@
      "month": 6,
      "years": 24,
      "up": 41.7,
-     "edge": -13.7,
+     "edge": -13.4,
      "median": -1.63,
-     "excess": -1.79
+     "excess": -1.78
     },
     {
      "month": 7,
      "years": 24,
      "up": 62.5,
-     "edge": 7.1,
+     "edge": 7.4,
      "median": 1.89,
-     "excess": 0.28
+     "excess": 0.29
     },
     {
      "month": 8,
      "years": 24,
      "up": 70.8,
-     "edge": 15.4,
+     "edge": 15.8,
      "median": 2.13,
-     "excess": 1.53
+     "excess": 1.54
     },
     {
      "month": 9,
      "years": 24,
      "up": 45.8,
-     "edge": -9.6,
+     "edge": -9.2,
      "median": -1.08,
      "excess": -0.8
     },
@@ -299,7 +299,7 @@
      "month": 10,
      "years": 24,
      "up": 54.2,
-     "edge": -1.2,
+     "edge": -0.9,
      "median": 1.22,
      "excess": -0.68
     },
@@ -307,17 +307,17 @@
      "month": 11,
      "years": 24,
      "up": 58.3,
-     "edge": 2.9,
+     "edge": 3.3,
      "median": 0.57,
      "excess": 0.29
     },
     {
      "month": 12,
      "years": 24,
-     "up": 62.5,
-     "edge": 7.1,
+     "up": 58.3,
+     "edge": 3.3,
      "median": 1.84,
-     "excess": 0.15
+     "excess": 0.1
     }
    ]
   }
@@ -327,10 +327,10 @@
    "rule": "Every day",
    "days": 5,
    "part": "Earlier 60%",
-   "n": 3596,
+   "n": 3597,
    "hit": 52.5,
-   "avg": 0.009,
-   "z": 1.34
+   "avg": 0.008,
+   "z": 1.33
   },
   {
    "rule": "Every day",
@@ -338,17 +338,17 @@
    "part": "Later 40%",
    "n": 2398,
    "hit": 47.9,
-   "avg": -0.096,
+   "avg": -0.095,
    "z": -0.93
   },
   {
    "rule": "Every day",
    "days": 10,
    "part": "Earlier 60%",
-   "n": 3596,
+   "n": 3597,
    "hit": 51.4,
-   "avg": 0.02,
-   "z": 0.53
+   "avg": 0.019,
+   "z": 0.52
   },
   {
    "rule": "Every day",
@@ -356,16 +356,16 @@
    "part": "Later 40%",
    "n": 2398,
    "hit": 46.4,
-   "avg": -0.217,
-   "z": -1.12
+   "avg": -0.216,
+   "z": -1.11
   },
   {
    "rule": "Gap 10 or more",
    "days": 5,
    "part": "Earlier 60%",
-   "n": 3111,
-   "hit": 52.6,
-   "avg": 0.006,
+   "n": 3112,
+   "hit": 52.5,
+   "avg": 0.005,
    "z": 1.27
   },
   {
@@ -374,35 +374,35 @@
    "part": "Later 40%",
    "n": 2024,
    "hit": 47.0,
-   "avg": -0.125,
+   "avg": -0.124,
    "z": -1.19
   },
   {
    "rule": "Gap 10 or more",
    "days": 10,
    "part": "Earlier 60%",
-   "n": 3111,
+   "n": 3112,
    "hit": 51.5,
-   "avg": 0.011,
-   "z": 0.53
+   "avg": 0.01,
+   "z": 0.52
   },
   {
    "rule": "Gap 10 or more",
    "days": 10,
    "part": "Later 40%",
    "n": 2024,
-   "hit": 45.4,
-   "avg": -0.265,
-   "z": -1.31
+   "hit": 45.5,
+   "avg": -0.264,
+   "z": -1.29
   },
   {
    "rule": "Gap 16 or more",
    "days": 5,
    "part": "Earlier 60%",
-   "n": 945,
+   "n": 946,
    "hit": 47.9,
-   "avg": -0.248,
-   "z": -0.57
+   "avg": -0.249,
+   "z": -0.58
   },
   {
    "rule": "Gap 16 or more",
@@ -410,26 +410,26 @@
    "part": "Later 40%",
    "n": 640,
    "hit": 47.8,
-   "avg": -0.133,
+   "avg": -0.131,
    "z": -0.49
   },
   {
    "rule": "Gap 16 or more",
    "days": 10,
    "part": "Earlier 60%",
-   "n": 945,
-   "hit": 48.3,
-   "avg": -0.331,
-   "z": -0.34
+   "n": 946,
+   "hit": 48.2,
+   "avg": -0.333,
+   "z": -0.35
   },
   {
    "rule": "Gap 16 or more",
    "days": 10,
    "part": "Later 40%",
    "n": 640,
-   "hit": 48.1,
-   "avg": -0.291,
-   "z": -0.3
+   "hit": 48.3,
+   "avg": -0.288,
+   "z": -0.28
   }
  ]
 }
