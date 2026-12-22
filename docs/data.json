@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-21 22:56 UTC",
+ "updated": "2026-12-22 22:52 UTC",
  "demo": false,
  "skipped_pairs": [],
- "price_date": "2026-12-21",
+ "price_date": "2026-12-22",
  "strength": {
   "max": 14,
   "rows": [
@@ -14,15 +14,15 @@
    },
    {
     "ccy": "JPY",
-    "d1": 2,
+    "d1": 1,
     "w1": 5,
-    "total": 7
+    "total": 6
    },
    {
     "ccy": "CAD",
-    "d1": 3,
+    "d1": 4,
     "w1": 1,
-    "total": 4
+    "total": 5
    },
    {
     "ccy": "EUR",
@@ -32,14 +32,14 @@
    },
    {
     "ccy": "GBP",
-    "d1": -1,
+    "d1": -2,
     "w1": -1,
-    "total": -2
+    "total": -3
    },
    {
-    "ccy": "CHF",
-    "d1": -3,
-    "w1": -1,
+    "ccy": "NZD",
+    "d1": 1,
+    "w1": -5,
     "total": -4
    },
    {
@@ -49,32 +49,32 @@
     "total": -6
    },
    {
-    "ccy": "NZD",
-    "d1": -2,
-    "w1": -5,
-    "total": -7
+    "ccy": "CHF",
+    "d1": -5,
+    "w1": -1,
+    "total": -6
    }
   ],
   "best": {
-   "pair": "NZDUSD",
-   "side": "sell",
+   "pair": "USDCHF",
+   "side": "buy",
    "strong": "USD",
-   "weak": "NZD",
-   "gap": 17
+   "weak": "CHF",
+   "gap": 16
   },
   "change_5d": {
    "USD": 0,
    "EUR": -2,
-   "GBP": -2,
-   "JPY": 0,
-   "AUD": 1,
-   "CAD": 1,
-   "NZD": 0,
-   "CHF": 2
+   "GBP": -3,
+   "JPY": -1,
+   "AUD": 0,
+   "CAD": 2,
+   "NZD": 3,
+   "CHF": 1
   }
  },
  "gold": {
-  "price": 3634.6,
+  "price": 3615.8,
   "trend_d1": -1,
   "trend_w1": -1,
   "usd_total": 10,
@@ -301,7 +301,7 @@
      "up": 54.2,
      "edge": -0.9,
      "median": 1.22,
-     "excess": -0.68
+     "excess": -0.67
     },
     {
      "month": 11,
@@ -317,7 +317,7 @@
      "up": 58.3,
      "edge": 3.3,
      "median": 1.84,
-     "excess": 0.1
+     "excess": 0.08
     }
    ]
   }
@@ -336,10 +336,10 @@
    "rule": "Every day",
    "days": 5,
    "part": "Later 40%",
-   "n": 2398,
+   "n": 2399,
    "hit": 47.9,
    "avg": -0.095,
-   "z": -0.93
+   "z": -0.92
   },
   {
    "rule": "Every day",
@@ -354,10 +354,10 @@
    "rule": "Every day",
    "days": 10,
    "part": "Later 40%",
-   "n": 2398,
+   "n": 2399,
    "hit": 46.4,
-   "avg": -0.216,
-   "z": -1.11
+   "avg": -0.215,
+   "z": -1.1
   },
   {
    "rule": "Gap 10 or more",
@@ -372,10 +372,10 @@
    "rule": "Gap 10 or more",
    "days": 5,
    "part": "Later 40%",
-   "n": 2024,
-   "hit": 47.0,
-   "avg": -0.124,
-   "z": -1.19
+   "n": 2025,
+   "hit": 47.1,
+   "avg": -0.123,
+   "z": -1.18
   },
   {
    "rule": "Gap 10 or more",
@@ -390,9 +390,9 @@
    "rule": "Gap 10 or more",
    "days": 10,
    "part": "Later 40%",
-   "n": 2024,
+   "n": 2025,
    "hit": 45.5,
-   "avg": -0.264,
+   "avg": -0.263,
    "z": -1.29
   },
   {
@@ -408,10 +408,10 @@
    "rule": "Gap 16 or more",
    "days": 5,
    "part": "Later 40%",
-   "n": 640,
-   "hit": 47.8,
-   "avg": -0.131,
-   "z": -0.49
+   "n": 641,
+   "hit": 47.9,
+   "avg": -0.129,
+   "z": -0.48
   },
   {
    "rule": "Gap 16 or more",
@@ -426,10 +426,10 @@
    "rule": "Gap 16 or more",
    "days": 10,
    "part": "Later 40%",
-   "n": 640,
-   "hit": 48.3,
-   "avg": -0.288,
-   "z": -0.28
+   "n": 641,
+   "hit": 48.4,
+   "avg": -0.287,
+   "z": -0.26
   }
  ]
 }
